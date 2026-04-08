@@ -1,0 +1,31 @@
+<h1> Welcome to Match</h1>
+<%= form_with model: @match, data: { controller: "player", action: "submit->player#submitForm" } do |f| %>
+
+  <div>
+    <%= f.label :opponent1 %>
+    <%= f.collection_select :opponent1_id, Player.all, :id, :name, {}, 
+      { data: { player_target: "p1" } } %>
+  </div>
+
+  <div>
+    <%= f.label :opponent2 %>
+    <%= f.collection_select :opponent2_id, Player.all, :id, :name, {}, 
+      { data: { player_target: "p2" } } %>
+  </div>
+
+  <div>Who is the Winner?</div>
+
+<div>
+  <%= f.radio_button :winner_id, "p1", id: "winner_p1" %>
+  <label for="winner_p1">Player 1</label>
+</div>
+
+<div>
+  <%= f.radio_button :winner_id, "p2", id: "winner_p2" %>
+  <label for="winner_p2">Player 2</label>
+</div>
+  <div>
+    <%= f.submit "Submit" %>
+  </div>
+
+<% end %>

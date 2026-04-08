@@ -1,0 +1,25 @@
+<h1> Matches </h1>
+
+<%= link_to "New Matches", new_match_path %> 
+
+<%= link_to "View Players", players_path %>
+
+
+<%= link_to "View Leaderboard", leaderboard_players_path %>
+
+<table>
+	<tr>
+		<th>Match ID</th>
+		<th>Opponent 1</th>
+		<th>Opponent 2</th>
+		<th>Winner</th>
+	</tr>
+	<% @matches.each do |match| %>
+		<tr>
+			<td><%= match.id %></td>
+			<td><%= Player.find_by(id: match.opponent1_id.to_i)&.name %></td>
+			<td><%= Player.find_by(id: match.opponent2_id.to_i)&.name %></td>
+			<td><%= Player.find_by(id: match.winner_id.to_i)&.name %></td>
+		</tr>
+	<% end %>
+</table>

@@ -1,0 +1,11 @@
+<h1> Add New Player</h1>
+
+<%= form_with model: @player do |form| %>
+  <div>
+  	<%= form.label :name %>
+  	<%= form.text_field :name %>
+  </div>
+  <div>
+  	<%= form.submit "Submit" %>
+  </div>
+<% end %>

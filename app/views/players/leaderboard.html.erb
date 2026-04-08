@@ -1,0 +1,25 @@
+<h2>Leaderboard</h2>
+
+<h3>
+  Top of the Leaderboard is 
+  <%= @highest_wins["name"] %> 
+  with <%= @highest_wins["wins"] %> wins
+</h3> 
+
+<table border="1">
+  <tr>
+    <th>Rank</th>
+    <th>Player Name</th>
+    <th>Wins</th>
+    <th>Losses</th>
+  </tr>
+  
+  <% @result.each_with_index do |row, index| %>
+    <tr>
+      <td><%= index + 1 %></td>
+      <td><%= row["name"] %></td>
+      <td><%= row["wins"] %></td>
+      <td><%= row["losses"] %></td>
+    </tr>
+  <% end %>  
+</table>
